@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>План запуска бренда</title>
+<meta name="claude:search" content="План работ по запуску бренда: этапы стратегии, ответственные и сроки с декабря 2026 по январь 2027. Сверху диаграмма-таймлайн в духе диаграммы Ганта, ниже этапы, команда и обновления по предзапуску. Похоже на проектный роадмап агентства.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: агентский план, спокойный и плотный
+   IDEA лист роадмапа, который вешают на стену перед запуском
+   PICTURE таймлайн 09.12–20.01: полосы задач по дням, праздники штриховкой, вехи ромбами
+   COLOUR белый, чернила #0b0b10, сигнальный зелёный #00a862 полосой за итогом, мята #eafaf2
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT заголовок во всю ширину, зелёная полоса с ключевыми датами, таймлайн во всю ширину; ниже этапы и команда в две колонки; на телефоне всё в столбик */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b6560,#9fb3a8);--line:light-dark(#e3e8e5,#1f3328);--g:#00a862;--gd:light-dark(#007a47,#3fd394);--mint:light-dark(#eafaf2,#0d2419);--hol:light-dark(#f3f5f4,#0f1c16);--warn:light-dark(#b25e00,#f0a24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;text-wrap:balance;max-width:20ch}
+h2{font-size:26px;font-weight:700;margin-bottom:18px}
+h3{font-size:18px;font-weight:500}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.key{background:var(--g);color:#04140b;padding-block:22px}
+.key .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px 28px}
+.key b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.key span{font-size:14px}
+.gantt{border-top:1px solid var(--line);margin-top:22px}
+.ax,.row{display:grid;grid-template-columns:minmax(150px,26%) minmax(0,1fr);align-items:center}
+.ax{font-size:13px;color:var(--mute);height:34px;border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);min-height:54px}
+.lab{padding:8px 14px 8px 0;font-size:14px;line-height:1.3}
+.lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:100%;min-height:54px}
+.ax .track{min-height:34px}
+.tk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding:8px 0 0 5px;white-space:nowrap}
+.hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--hol) 0 6px,transparent 6px 12px)}
+.off{position:absolute;top:0;bottom:0;background:color-mix(in srgb,#e5484d 22%,transparent);border-inline:1px solid color-mix(in srgb,#e5484d 50%,transparent)}
+.offl{position:absolute;top:6px;font-size:12px;font-weight:600;color:light-dark(#b4232a,#ff8a8f);white-space:nowrap;transform:translateX(-50%)}
+.legend i.o{background:color-mix(in srgb,#e5484d 35%,transparent)}
+.today{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink)}
+.bar{position:absolute;top:50%;transform:translateY(-50%);height:24px;border-radius:4px;background:var(--g);color:#04140b;font-size:13px;font-weight:600;line-height:24px;padding:0 8px;white-space:nowrap;overflow:visible}
+.bar.soft{background:color-mix(in srgb,var(--g) 30%,transparent);color:var(--ink);border:1px dashed var(--gd)}
+.bar.fade{background:linear-gradient(90deg,var(--g) 80%,color-mix(in srgb,var(--g) 25%,transparent))}
+.bar.open{background:none;border:1px dashed var(--warn);color:var(--warn)}
+.bar .t{position:absolute;left:calc(100% + 8px);color:var(--ink);font-weight:500}
+.bar.inside .t{position:static}
+.ms{position:absolute;top:50%;width:16px;height:16px;background:var(--ink);transform:translate(-50%,-50%) rotate(45deg)}
+.ms+.mt{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;white-space:nowrap}
+.done{position:absolute;top:50%;transform:translateY(-50%);left:0;font-size:13px;font-weight:600;color:var(--gd)}
+.lg{margin-top:18px;background:var(--mint);border-radius:8px;padding:16px 18px}
+.lg h3{margin-bottom:10px}
+.lg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:10px 24px}
+.lg li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
+.sw{position:relative;flex:none;width:56px;height:24px;display:inline-flex;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--g)}
+.legend i.h{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px)}
+.legend i.d{background:none;transform:rotate(45deg) scale(.7);background:var(--ink);width:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.stage{border-top:2px solid var(--ink);padding:16px 0 8px;margin-bottom:22px}
+.stage>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:10px}
+.when{font-weight:600;white-space:nowrap;color:var(--gd)}
+.pill{display:inline-block;font-size:13px;font-weight:600;background:var(--mint);color:var(--gd);border-radius:99px;padding:2px 10px}
+.stage ul{margin:0;padding-left:1.1em}
+.stage li{margin:6px 0}
+.stage li b{white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.who li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.upd{background:var(--mint);border-radius:8px;padding:20px 22px;margin-top:28px}
+.upd h3{margin-bottom:10px}
+.upd ol{margin:0;padding-left:1.2em}
+.upd li{margin:8px 0}
+.note{font-size:13px;color:var(--warn);margin-top:10px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ax,.row{grid-template-columns:minmax(0,1fr)}.ax .lab{display:none}.lab{padding:10px 0 0}.track{min-height:40px}.row{min-height:0}.bar .t{display:none}.bar.inside .t{display:inline}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500;text-align:left}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>План запуска бренда: стратегия к 8 января, запуск 15–20 января</h1>
+<p class="lead">Этап 1 — Brand Launch Strategy, этап 2 — ведение Instagram и TikTok. Параллельно до 20 декабря идёт предзапуск через аккаунт Максима.</p>
+</div></header>
+
+<section class="band key" aria-label="Ключевые даты"><div class="wrap">
+<div><b>09–10.12</b><span>структура стратегии</span></div>
+<div><b>до 20.12</b><span>предзапуск у Максима</span></div>
+<div><b>до 22.12</b><span>основная часть исследования и стратегии</span></div>
+<div><b>22–23.12</b><span>промежуточная встреча с клиентом</span></div>
+<div><b>04–08.01</b><span>финализация стратегии</span></div>
+<div><b>15–20.01</b><span>запуск, старт постинга</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Таймлайн</h2>
+<div class="lg" aria-label="Легенда">
+<h3>Легенда</h3>
+<ul>
+<li><span class="sw"><span class="bar inside" style="left:0;width:100%"></span></span>Работа по плану, полный рабочий режим</li>
+<li><span class="sw"><span class="bar fade" style="left:0;width:100%"></span></span>Примерный срок (≈5–6 дней)</li>
+<li><span class="sw"><span class="bar soft" style="left:0;width:100%"></span></span>Доработка в своём режиме на праздниках</li>
+<li><span class="sw"><span class="hol" style="left:0;right:0"></span></span>Праздничный период 24.12–03.01</li>
+<li><span class="sw"><span class="off" style="left:0;right:0"></span></span>Выходные: 24–25.12 (девочки в Европе), 31.12–03.01, 07.01</li>
+<li><span class="sw"><span class="ms" style="left:50%"></span></span>Встреча с клиентом, веха</li>
+<li><span class="sw"><span class="today" style="left:50%"></span></span>Сегодня</li>
+<li><span class="sw" style="color:var(--gd);font-weight:600;font-size:13px">Сделан ✓</span>Этап завершён</li>
+</ul>
+</div>
+<div class="gantt" id="g" role="img" aria-label="Таймлайн работ с 9 декабря 2026 по 20 января 2027"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Этапы</h2>
+
+<article class="stage">
+<header><h3>Этап 1.1 · Стратегический брифинг</h3><span class="pill">Сделан ✓</span></header>
+</article>
+
+<article class="stage">
+<header><h3>Этап 1.2 · Стратегия запуска</h3><span class="when">09.12 – 08.01</span></header>
+<p style="margin:0 0 8px">Исследование, стратегия выхода на рынок и позиционирование.</p>
+<ul>
+<li><b>09.12–10.12</b> — структура стратегии: Даша делает содержание и распределяет по зонам, все дополняют свои части и пишут, какие данные нужны из исследования.</li>
+<li><b>до 22.12</b> — исследование и стратегия идут параллельно, закрываем основную часть.</li>
+<li><b>22–23.12</b> — промежуточная встреча с клиентом: показываем позиционирование, концепцию запуска и ключевые месседжи.</li>
+<li><b>Праздники</b> — каждый в своём режиме дорабатывает свою часть по итогам встречи. Выходные: <b>24–25.12</b> (девочки в Европе офф), <b>31.12–03.01</b>.</li>
+<li><b>04.01–08.01</b> — все в полном рабочем режиме, финализируем стратегию. <b>07.01</b> — выходной.</li>
+</ul>
+<ul class="who"><li>Даша</li><li>Вера</li><li>Лида</li><li>Таня</li><li>Наташа</li></ul>
+</article>
+
+<article class="stage">
+<header><h3>Этап 1.3 · Контент-стратегия и визуальная концепция для соцсетей</h3><span class="when">с 04.01, ~5–6 дней</span></header>
+<p style="margin:0">Подхватываем после согласования позиционирования на промежуточной встрече.</p>
+<ul class="who"><li>Таня</li><li>Полина</li><li>Дизайнер</li></ul>
+</article>
+
+<article class="stage">
+<header><h3>Этап 2 · Ведение Instagram + TikTok</h3><span class="when">старт 15–18.01</span></header>
+<p style="margin:0">Старт постинга 15–18 января, запуск по UPD — 15–20 января.</p>
+</article>
+
+<div class="upd">
+<h3>UPD</h3>
+<ol>
+<li>Стратегию запуска делаем по плану, запуск — 15–20 января.</li>
+<li>Предзапуск через аккаунт Максима: он присылает сценарии, мы даём обратную связь и монтируем пару роликов. Как только пришлёт сценарии, их передадут команде.</li>
+</ol>
+<p class="note">Предзапуск закрываем до конца следующей недели, до 20.12.</p>
+</div>
+</div>
+
+<div>
+<h2>Команда</h2>
+<table class="stack">
+<thead><tr><th>Кто</th><th>Зона</th></tr></thead>
+<tbody>
+<tr><td data-l="Кто">Даша</td><td data-l="Зона">Лидирует стратегию запуска, делает структуру</td></tr>
+<tr><td data-l="Кто">Вера</td><td data-l="Зона">Стратегия в связке с Дашей</td></tr>
+<tr><td data-l="Кто">Лида</td><td data-l="Зона">Исследование</td></tr>
+<tr><td data-l="Кто">Таня</td><td data-l="Зона">Позиционирование и креатив; контент-стратегия и визуал с 04.01</td></tr>
+<tr><td data-l="Кто">Наташа</td><td data-l="Зона">Помогает по исследованию и стратегии, даёт инсайты для контента</td></tr>
+<tr><td data-l="Кто">Полина</td><td data-l="Зона">Контент-стратегия и визуальная концепция</td></tr>
+<tr><td data-l="Кто">Дизайнер</td><td data-l="Зона">Визуальная концепция для соцсетей</td></tr>
+<tr><td data-l="Кто">Максим</td><td data-l="Зона">Предзапуск на своём аккаунте, присылает сценарии</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<script>
+{
+const D=(d,m,y)=>Date.UTC(y,m-1,d)/864e5;
+const S=D(9,12,2026),E=D(21,1,2027),N=E-S;
+const p=x=>((x-S)/N*100).toFixed(2)+'%';
+const w=(a,b)=>((b-a)/N*100).toFixed(2)+'%';
+const ticks=[[9,12,2026],[15,12,2026],[22,12,2026],[29,12,2026],[4,1,2027],[11,1,2027],[18,1,2027]];
+const hol=[D(24,12,2026),D(4,1,2027)];
+const off=[[D(24,12,2026),D(26,12,2026),'24–25'],[D(31,12,2026),D(4,1,2027),'31–03'],[D(7,1,2027),D(8,1,2027),'07']];
+const offs=off.map(([a,b])=>`<div class="off" style="left:${p(a)};width:${w(a,b)}"></div>`).join('');
+const now=new Date(),t=D(now.getDate(),now.getMonth()+1,now.getFullYear());
+const bg=`<div class="hol" style="left:${p(hol[0])};width:${w(hol[0],hol[1])}"></div>`+offs+(t>=S&&t<E?`<div class="today" style="left:${p(t)}" title="сегодня"></div>`:'');
+const rows=[
+{l:'Стратегический брифинг',s:'1.1',done:1},
+{l:'Структура стратегии',s:'Даша + все',a:D(9,12,2026),b:D(11,12,2026),t:'09–10.12'},
+{l:'Исследование и стратегия',s:'Лида, Наташа · Даша, Вера, Таня',a:D(9,12,2026),b:D(23,12,2026),t:'основная часть до 22.12',c:'inside'},
+{l:'Промежуточная встреча',s:'с клиентом',m:D(22,12,2026)+1,t:'22–23.12'},
+{l:'Доработка по итогам встречи',s:'каждый в своём режиме',a:D(24,12,2026),b:D(4,1,2027),t:'праздники',c:'soft inside'},
+{l:'Финализация стратегии',s:'вся команда',a:D(4,1,2027),b:D(9,1,2027),t:'04–08.01'},
+{l:'Контент-стратегия и визуал',s:'Таня, Полина, дизайнер',a:D(4,1,2027),b:D(10,1,2027),t:'≈5–6 дней',c:'fade'},
+{l:'Предзапуск у Максима',s:'сценарии → ОС → монтаж',a:D(9,12,2026),b:D(21,12,2026),t:'до 20.12'},
+{l:'Запуск · старт постинга',s:'Instagram + TikTok',a:D(15,1,2027),b:D(21,1,2027),t:'15–20.01',c:'inside'}
+];
+const ax=`<div class="ax"><div class="lab"></div><div class="track">${offs}${ticks.map(([d,m,y])=>`<span class="tk" style="left:${p(D(d,m,y))}">${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}</span>`).join('')}</div></div>`;
+const body=rows.map(r=>{
+let x='';
+if(r.done)x='<span class="done">Сделан ✓</span>';
+else if(r.note)x=`<span class="done" style="color:var(--warn)">${r.note}</span>`;
+else if(r.m!=null)x=`<span class="ms" style="left:${p(r.m)}"></span><span class="mt" style="left:calc(${p(r.m)} + 14px)">${r.t}</span>`;
+else x=`<span class="bar ${r.c||''}" style="left:${p(r.a)};width:${w(r.a,r.b)}"><span class="t">${r.t}</span></span>`;
+return `<div class="row"><div class="lab">${r.l}<small>${r.s}</small></div><div class="track">${bg}${x}</div></div>`;
+}).join('');
+document.getElementById('g').innerHTML=ax+body;
+}
+</script>
+</body>
+</html>
